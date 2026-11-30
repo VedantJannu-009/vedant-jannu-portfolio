@@ -18,7 +18,7 @@ function PackageCard({
   const [preview, setPreview] = useState(false);
 
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
-    if (reduceMotion || !cardRef.current) return;
+    if (event.pointerType !== "mouse" || reduceMotion || !cardRef.current) return;
     const bounds = cardRef.current.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width;
     const y = (event.clientY - bounds.top) / bounds.height;
@@ -56,7 +56,9 @@ function PackageCard({
       tabIndex={0}
       aria-label={`Open README for ${project.name}`}
       onPointerMove={onPointerMove}
-      onPointerEnter={() => setPreview(true)}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setPreview(true);
+      }}
       onPointerLeave={resetTilt}
       onFocus={() => setPreview(true)}
       onBlur={resetTilt}

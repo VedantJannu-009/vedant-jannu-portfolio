@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useMemo, useState, type ReactNode } from "react";
+import { Fragment, useMemo, useState, type PointerEvent, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { SKILL_GROUPS } from "@/data/portfolio";
 
@@ -129,8 +129,12 @@ export function SkillsDependencyTree() {
                           transition={{ duration: reduceMotion ? 0 : 0.18 }}
                           className={`${highlighted ? "is-active" : ""} ${related ? "is-related" : ""}`}
                           aria-pressed={pinnedSkill === item}
-                          onMouseEnter={() => setActiveSkill(item)}
-                          onMouseLeave={() => setActiveSkill(null)}
+                          onPointerEnter={(event: PointerEvent<HTMLButtonElement>) => {
+                            if (event.pointerType === "mouse") setActiveSkill(item);
+                          }}
+                          onPointerLeave={(event: PointerEvent<HTMLButtonElement>) => {
+                            if (event.pointerType === "mouse") setActiveSkill(null);
+                          }}
                           onFocus={() => setActiveSkill(item)}
                           onBlur={() => setActiveSkill(null)}
                           onClick={() => setPinnedSkill((current) => (current === item ? null : item))}

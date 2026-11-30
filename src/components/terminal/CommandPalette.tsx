@@ -256,8 +256,12 @@ export function CommandPalette() {
             placeholder="Search sections, projects, actions..."
             aria-label="Search commands"
             aria-activedescendant={filtered.length > 0 ? `palette-item-${Math.min(selected, filtered.length - 1)}` : undefined}
+            inputMode="search"
             autoComplete="off"
+            autoCapitalize="off"
+            autoCorrect="off"
             spellCheck={false}
+            enterKeyHint="search"
           />
           <kbd>esc</kbd>
         </div>
@@ -276,7 +280,9 @@ export function CommandPalette() {
                   role="option"
                   aria-selected={index === selected}
                   className={`palette__item${index === selected ? " is-selected" : ""}`}
-                  onMouseEnter={() => setSelected(index)}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === "mouse") setSelected(index);
+                  }}
                   onClick={() => runItem(item)}
                 >
                   <span className="palette__icon" aria-hidden="true">

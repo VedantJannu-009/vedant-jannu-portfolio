@@ -113,6 +113,7 @@ export function TerminalWorkbench() {
   const [history, setHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState<number | null>(null);
   const [showHero, setShowHero] = useState(true);
+  const [inspectorOpen, setInspectorOpen] = useState(false);
   const [confettiTrigger, setConfettiTrigger] = useState(0);
   const idRef = useRef(0);
   const outputRef = useRef<HTMLDivElement>(null);
@@ -136,6 +137,18 @@ export function TerminalWorkbench() {
     });
   }, []);
 
+  const focusTerminalInput = useCallback(() => {
+    const input = inputRef.current;
+    if (!input) return;
+    input.focus({ preventScroll: true });
+    window.requestAnimationFrame(() => {
+      const rect = input.getBoundingClientRect();
+      if (rect.top < 72 || rect.bottom > window.innerHeight - 16) {
+        input.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      }
+    });
+  }, [reduceMotion]);
+
   const downloadResume = useCallback(() => {
     const link = document.createElement("a");
     link.href = RESUME_PATH;
@@ -156,11 +169,11 @@ export function TerminalWorkbench() {
   }, []);
 
   const execute = useCallback(
-    (raw: string, options?: { fromInput?: boolean }) => {
+    (raw: string) => {
       const value = raw.trim();
       if (!value) return;
 
-      userTypedRef.current = Boolean(options?.fromInput);
+      userTypedRef.current = true;
       const parsed = parseInput(value);
       if (parsed.type === "empty") return;
 
@@ -255,8 +268,6 @@ export function TerminalWorkbench() {
         `${window.location.pathname}${window.location.search}`,
       );
     }
-    const frame = window.requestAnimationFrame(() => window.scrollTo(0, 0));
-    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
@@ -285,8 +296,7 @@ export function TerminalWorkbench() {
       append([{ kind: "success", text: "secret unlocked: the real feature was discipline all along." }]);
     };
     const onFocusTerminal = () => {
-      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-      window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), reduceMotion ? 0 : 180);
+      focusTerminalInput();
     };
 
     window.addEventListener("portfolio:notify", onNotify);
@@ -299,11 +309,11 @@ export function TerminalWorkbench() {
       window.removeEventListener("portfolio:konami", onKonami);
       window.removeEventListener("portfolio:focus-terminal", onFocusTerminal);
     };
-  }, [append, execute, reduceMotion]);
+  }, [append, execute, focusTerminalInput]);
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    execute(input, { fromInput: true });
+    execute(input);
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -393,6 +403,16 @@ export function TerminalWorkbench() {
             <header className="console__header">
               <span className="console__tab">session 01</span>
               <span className="console__hint">tab complete · ↑ ↓ history · ⌘/Ctrl+K palette</span>
+              <button
+                type="button"
+                className="inspector-toggle"
+                onClick={() => setInspectorOpen((open) => !open)}
+                aria-expanded={inspectorOpen}
+                aria-controls="terminal-inspector"
+              >
+                inspector
+                <ChevronRight aria-hidden="true" size={14} />
+              </button>
             </header>
 
             <div className="console__output" ref={outputRef} role="log" aria-live="polite">
@@ -426,9 +446,12 @@ export function TerminalWorkbench() {
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={onKeyDown}
                 placeholder="try: project tour-buddy"
+                inputMode="text"
                 autoComplete="off"
                 autoCapitalize="off"
+                autoCorrect="off"
                 spellCheck={false}
+                enterKeyHint="send"
               />
               <button type="submit">
                 run
@@ -452,7 +475,8 @@ export function TerminalWorkbench() {
           </section>
 
           <motion.aside
-            className="inspector"
+            id="terminal-inspector"
+            className={`inspector${inspectorOpen ? " is-open" : ""}`}
             key={active}
             aria-label="Current command inspector"
             initial={false}

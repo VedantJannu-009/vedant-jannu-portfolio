@@ -40,6 +40,12 @@ export function CliContactForm() {
   const focusAfterStepRef = useRef(false);
 
   const current = STEPS[step];
+  const fieldInputMode = current?.field === "email" ? "email" : "text";
+  const fieldAutoComplete =
+    current?.field === "name" ? "name" : current?.field === "email" ? "email" : "off";
+  const fieldAutoCapitalize =
+    current?.field === "name" ? "words" : current?.field === "email" ? "off" : "sentences";
+  const fieldEnterKeyHint = current?.field === "message" ? "send" : "next";
   const mailto = useMemo(() => {
     const subject = `Portfolio message from ${values.name.trim() || "unknown sender"}`;
     const body = `${values.message.trim()}\n\n— ${values.name.trim()}\n${values.email.trim()}`;
@@ -49,8 +55,16 @@ export function CliContactForm() {
   useEffect(() => {
     if (!focusAfterStepRef.current) return;
     focusAfterStepRef.current = false;
-    inputRef.current?.focus({ preventScroll: true });
-  }, [step]);
+    const input = inputRef.current;
+    if (!input) return;
+    input.focus({ preventScroll: true });
+    window.requestAnimationFrame(() => {
+      const rect = input.getBoundingClientRect();
+      if (rect.top < 72 || rect.bottom > window.innerHeight - 16) {
+        input.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      }
+    });
+  }, [step, reduceMotion]);
 
   useEffect(
     () => () => {
@@ -135,6 +149,12 @@ export function CliContactForm() {
                 onChange={(event) => update(event.target.value)}
                 placeholder={current.placeholder}
                 rows={4}
+                inputMode={fieldInputMode}
+                autoComplete={fieldAutoComplete}
+                autoCapitalize={fieldAutoCapitalize}
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint={fieldEnterKeyHint}
                 aria-invalid={Boolean(error)}
                 aria-describedby={error ? "contact-error" : undefined}
               />
@@ -146,6 +166,12 @@ export function CliContactForm() {
                 value={values[current.field]}
                 onChange={(event) => update(event.target.value)}
                 placeholder={current.placeholder}
+                inputMode={fieldInputMode}
+                autoComplete={fieldAutoComplete}
+                autoCapitalize={fieldAutoCapitalize}
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint={fieldEnterKeyHint}
                 aria-invalid={Boolean(error)}
                 aria-describedby={error ? "contact-error" : undefined}
               />

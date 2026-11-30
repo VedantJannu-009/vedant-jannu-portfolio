@@ -19,7 +19,13 @@ export function CursorGlow() {
   const reduceMotion = Boolean(useReducedMotion());
 
   useEffect(() => {
-    if (reduceMotion || window.matchMedia("(pointer: coarse)").matches) return;
+    if (
+      reduceMotion ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      !window.matchMedia("(hover: hover)").matches
+    ) {
+      return;
+    }
 
     const root = document.documentElement;
     const onMove = (event: PointerEvent) => {

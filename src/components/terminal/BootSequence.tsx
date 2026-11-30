@@ -31,7 +31,10 @@ export function BootSequence() {
     applyAccent(getAccent());
     applyMode(getMode());
 
-    if (window.sessionStorage.getItem(BOOT_KEY) === "1") {
+    const reduceIntro = window
+      .matchMedia("(prefers-reduced-motion: reduce), (max-width: 1180px), (pointer: coarse)")
+      .matches;
+    if (reduceIntro || window.sessionStorage.getItem(BOOT_KEY) === "1") {
       return;
     }
 

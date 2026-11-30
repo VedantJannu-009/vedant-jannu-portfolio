@@ -14,7 +14,9 @@ export function HeroSequence() {
   const copyTimer = useRef<number | null>(null);
 
   useEffect(() => {
-    if (reduceMotion) {
+    const reduceActivity =
+      reduceMotion || window.matchMedia("(max-width: 640px), (pointer: coarse)").matches;
+    if (reduceActivity) {
       setTypedIndex(HERO_COMMAND.length);
       setStage(4);
       return;

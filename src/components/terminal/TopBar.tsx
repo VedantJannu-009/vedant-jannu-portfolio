@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { RESUME_PATH, SITE } from "@/data/portfolio";
 import { LiveClock, ModeToggle } from "./PolishLayer";
 
@@ -17,6 +18,7 @@ const SECTION_IDS = ["top", ...NAV_ITEMS.map((item) => item.href.slice(1))];
 
 export function TopBar() {
   const [activeSection, setActiveSection] = useState("top");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
@@ -75,6 +77,18 @@ export function TopBar() {
           </a>
         </nav>
 
+        <button
+          type="button"
+          className="topbar__menu"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls="topbar-mobile-nav"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+        >
+          {menuOpen ? <X aria-hidden="true" size={18} /> : <Menu aria-hidden="true" size={18} />}
+          <span>menu</span>
+        </button>
+
         <div className="topbar__meta">
           <span className="topbar__path" aria-live="polite">
             ~/portfolio/{activeSection === "top" ? "home" : activeSection}
@@ -99,6 +113,36 @@ export function TopBar() {
           </a>
         </div>
       </div>
+
+      {menuOpen ? (
+        <nav
+          id="topbar-mobile-nav"
+          className="topbar__mobile-nav"
+          aria-label="Mobile portfolio navigation"
+        >
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={activeSection === item.href.slice(1) ? "is-active" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href={RESUME_PATH}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+          >
+            resume ↗
+          </a>
+          <a href={SITE.github} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>
+            GitHub
+          </a>
+        </nav>
+      ) : null}
     </header>
   );
 }
