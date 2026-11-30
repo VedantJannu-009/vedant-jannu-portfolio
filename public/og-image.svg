@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="0.8" cy="0.15" r="0.9">
+      <stop stop-color="#3B82F6" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#3B82F6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#09090B" />
+  <rect width="1200" height="630" fill="url(#glow)" />
+  <rect x="50" y="50" width="1100" height="530" rx="28" fill="none" stroke="#ffffff" stroke-opacity="0.08" />
+  <rect x="88" y="250" width="76" height="76" rx="18" fill="#3B82F6" />
+  <text x="126" y="301" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff">VJ</text>
+  <text x="200" y="287" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="800" fill="#ffffff">Vedant Jannu</text>
+  <text x="200" y="338" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#A1A1AA">Full Stack Developer</text>
+  <text x="200" y="386" font-family="Inter, Arial, sans-serif" font-size="18" fill="#A1A1AA">Building modern web applications, scalable backend systems, and AI-powered solutions.</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6" />
+      <stop offset="1" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#09090B" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" />
+  <rect x="10" y="10" width="44" height="44" rx="12" fill="url(#g)" />
+  <text
+    x="32"
+    y="41.5"
+    font-family="Inter, system-ui, sans-serif"
+    font-size="24"
+    font-weight="800"
+    text-anchor="middle"
+    fill="#ffffff"
+  >VJ</text>
+</svg>
