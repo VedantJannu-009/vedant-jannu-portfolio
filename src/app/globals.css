@@ -1470,6 +1470,47 @@ button {
   color: var(--success);
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.hero-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-high);
+  color: var(--text);
+  font: 500 0.75rem/1 var(--font-jetbrains);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hero-action.is-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .hero-action:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-action.is-primary:hover {
+    color: var(--ink);
+    filter: brightness(1.06);
+  }
+}
+
 @keyframes hero-blink {
   0%,
   49% {

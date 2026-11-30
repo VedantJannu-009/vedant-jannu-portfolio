@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { Check, Copy } from "lucide-react";
-import { SITE } from "@/data/portfolio";
+import { ArrowUpRight, Check, Copy, FileText, Mail } from "lucide-react";
+import { RESUME_PATH, SITE } from "@/data/portfolio";
 import { HERO_BANNER, HERO_COMMAND, HERO_INSTALL_LINES } from "@/lib/terminal";
 
 export function HeroSequence() {
@@ -112,6 +112,25 @@ export function HeroSequence() {
             <p className="hero-identity__label">{SITE.role} · {SITE.location}</p>
             <p className="hero-identity__intro">{SITE.intro}</p>
             <p className="hero-identity__availability">{SITE.availability}</p>
+            <div className="hero-actions" aria-label="Portfolio next steps">
+              <a className="hero-action is-primary" href="#work">
+                View my work
+                <ArrowUpRight aria-hidden="true" size={14} />
+              </a>
+              <a className="hero-action" href={`mailto:${SITE.email}`}>
+                Hire me
+                <Mail aria-hidden="true" size={14} />
+              </a>
+              <a
+                className="hero-action"
+                href={RESUME_PATH}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Resume
+                <FileText aria-hidden="true" size={14} />
+              </a>
+            </div>
           </div>
         </div>
       ) : null}
